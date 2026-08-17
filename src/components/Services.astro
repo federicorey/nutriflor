@@ -36,18 +36,20 @@ const icons = [Activity, Ruler, ClipboardList, BookOpen, Apple, RefreshCw];
                 data-description={item.description}
               >
                 <span class="flip-inner block">
-                  <span class="flip-face flip-front flex flex-col justify-between rounded-card border border-sand-200 bg-sand-100 p-7">
-                    <span class="flex items-center justify-between">
-                      <span class="font-serif text-2xl text-forest-700" aria-hidden="true">
-                      </span>
-                      <Icon className="h-6 w-6 text-forest-700" aria-hidden="true" />
+                  <span class="flip-face flip-front flex flex-col items-center justify-center gap-5 rounded-card border border-sand-200 bg-sand-100 p-7 text-center transition-colors duration-300">
+                    <span
+                      class="flex h-16 w-16 items-center justify-center rounded-full bg-accent-300/40 text-forest-800 transition-colors duration-300"
+                      data-service-icon
+                      aria-hidden="true"
+                    >
+                      <Icon className="h-7 w-7" aria-hidden="true" />
                     </span>
-                    <span class="font-serif text-3xl leading-tight text-forest-950" aria-hidden="true">
+                    <span class="font-serif text-2xl leading-tight text-forest-950" aria-hidden="true">
                       {item.title}
                     </span>
                   </span>
                   <span
-                    class="flip-face flip-back flex flex-col justify-between rounded-card bg-forest-900 p-7 text-sand-50"
+                    class="flip-face flip-back flex flex-col items-center justify-center gap-3 rounded-card bg-forest-900 p-7 text-center text-sand-50"
                     aria-hidden="true"
                   >
                     <span class="font-serif text-2xl">{item.title}</span>

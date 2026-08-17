@@ -34,7 +34,6 @@ export const nav = {
     { href: "#servicios", label: "Servicios" },
     { href: "#como-trabajo", label: "Cómo trabajo" },
     { href: "#antropometria", label: "Antropometría" },
-    { href: "#agenda", label: "Agenda" },
   ],
   cta: { href: "#agenda", label: "Reservar consulta" },
 } as const;

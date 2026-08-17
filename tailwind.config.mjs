@@ -24,9 +24,10 @@ export default {
         },
         // Acento real: durazno (badges/bordes) y terracota (eyebrow "CONTACTO")
         accent: {
-          300: "#F2B89B",
-          500: "#A95739",
-          600: "#8E4830",
+          300: "#F2B89B", // extraído del sitio
+          400: "#DE8F6B", // interpolado: durazno legible sobre blanco
+          500: "#A95739", // extraído del sitio
+          600: "#8E4830", // interpolado: hover del terracota
         },
       },
       fontFamily: {

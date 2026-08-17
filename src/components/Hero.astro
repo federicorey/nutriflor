@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { BadgeCheck } from "lucide-react";
 import { hero } from "../data/content";
 import florenciaHero from "../assets/images/florencia-hero.jpeg";
 ---
@@ -7,7 +8,10 @@ import florenciaHero from "../assets/images/florencia-hero.jpeg";
 <section class="relative overflow-hidden">
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
     <div>
-      <p class="eyebrow">{hero.tagline}</p>
+      <p class="badge-accent">
+        <BadgeCheck className="h-5 w-5 shrink-0 text-forest-800" aria-hidden="true" />
+        {hero.tagline}
+      </p>
       <h1 class="heading-display mt-5 text-4xl sm:text-5xl lg:text-[3.35rem]">
         {hero.h1}
       </h1>
