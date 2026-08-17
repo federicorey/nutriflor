@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-sand-50 font-sans leading-[1.55] text-forest-900 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-forest-600 ring-offset-2 ring-offset-sand-50;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* 12px / 700 / letter-spacing 1.5px — igual que los rótulos del sitio real */
+  .eyebrow {
+    @apply font-sans text-xs font-bold uppercase leading-none tracking-[0.125em] text-forest-700;
+  }
+
+  /* Variante terracota, la que usa el rótulo "CONTACTO" en el sitio real */
+  .eyebrow-accent {
+    @apply eyebrow text-accent-500;
+  }
+
+  /* Erode semibold, line-height 1.04em, letter-spacing -0.025em */
+  .heading-display {
+    @apply font-serif font-semibold leading-[1.04] tracking-[-0.025em] text-forest-950;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-forest-950 px-[22px] py-[15px] text-sm font-semibold text-white shadow-soft transition hover:bg-forest-800;
+  }
+
+  /* Secundario real: fondo blanco con borde durazno */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-accent-300 bg-white px-[22px] py-[15px] text-sm font-semibold text-forest-950 transition hover:bg-accent-300/20;
+  }
+
+  .btn-on-dark {
+    @apply inline-flex items-center justify-center rounded-full bg-sand-50 px-[22px] py-[15px] text-sm font-semibold text-forest-950 transition hover:bg-sand-100;
+  }
+
+  /* Badge/pill durazno del sitio real */
+  .badge-accent {
+    @apply inline-flex items-center gap-2 rounded-full bg-accent-300 px-3 py-2 text-xs font-semibold text-forest-950;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-sand-50 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-forest-950;
+  }
+
+  .flip-card {
+    @apply cursor-pointer;
+    perspective: 1100px;
+    min-height: 15.5rem;
+  }
+
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 15.5rem;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flip-card.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner {
+      transition: none;
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: none;
+    }
+
+    .flip-card.is-flipped .flip-front {
+      visibility: hidden;
+    }
+
+    .flip-card.is-flipped .flip-back {
+      transform: none;
+    }
+  }
+}

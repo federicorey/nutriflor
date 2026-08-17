@@ -1,0 +1,80 @@
+---
+import { nav } from "../data/content";
+---
+
+<header class="sticky top-0 z-50 border-b border-sand-200/80 bg-sand-50/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+    <a
+      href="#contenido"
+      class="font-serif text-xl font-medium tracking-tight text-forest-950 sm:text-2xl"
+    >
+      {nav.logo}
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Principal">
+      {
+        nav.links.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-semibold text-forest-800 transition hover:text-forest-950"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a class="btn-primary py-2.5" href={nav.cta.href}>{nav.cta.label}</a>
+    </nav>
+
+    <details class="relative lg:hidden" data-nav-menu>
+      <summary
+        class="flex h-11 w-11 list-none items-center justify-center rounded-full border border-forest-800 text-forest-900 [&::-webkit-details-marker]:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <span class="sr-only">Menú</span>
+        <span class="flex flex-col gap-1.5" aria-hidden="true">
+          <span class="block h-0.5 w-5 bg-forest-900"></span>
+          <span class="block h-0.5 w-5 bg-forest-900"></span>
+          <span class="block h-0.5 w-5 bg-forest-900"></span>
+        </span>
+      </summary>
+      <nav
+        class="absolute right-0 mt-3 w-64 rounded-2xl border border-sand-200 bg-sand-50 p-4 shadow-lg"
+        aria-label="Móvil"
+      >
+        <ul class="grid gap-1">
+          {
+            nav.links.map((link) => (
+              <li>
+                <a
+                  class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-forest-900 hover:bg-sand-100"
+                  href={link.href}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          <li class="pt-2">
+            <a class="btn-primary w-full" href={nav.cta.href}>{nav.cta.label}</a>
+          </li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("[data-nav-menu]");
+  const summary = menu?.querySelector("summary");
+
+  menu?.addEventListener("toggle", () => {
+    summary?.setAttribute("aria-expanded", String(menu.open));
+  });
+
+  document.querySelectorAll("header details a").forEach((link) => {
+    link.addEventListener("click", () => {
+      link.closest("details")?.removeAttribute("open");
+    });
+  });
+</script>

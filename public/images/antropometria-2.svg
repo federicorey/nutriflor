@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img">
+  <rect width="800" height="640" fill="#234536"/>
+  <path d="M120 480c80-160 200-240 280-250 80-10 180 50 280 170" fill="none" stroke="#E2D6C4" stroke-width="3"/>
+  <circle cx="220" cy="360" r="8" fill="#F7F2EA"/>
+  <circle cx="400" cy="230" r="8" fill="#F7F2EA"/>
+  <circle cx="620" cy="360" r="8" fill="#F7F2EA"/>
+  <rect x="160" y="120" width="480" height="70" rx="16" fill="#122018" opacity="0.4"/>
+  <text x="400" y="165" text-anchor="middle" fill="#F7F2EA" font-family="Georgia, serif" font-size="30">Composición corporal</text>
+  <text x="400" y="560" text-anchor="middle" fill="#EFE8DC" font-family="system-ui, sans-serif" font-size="18" letter-spacing="3">SEGUIMIENTO</text>
+</svg>

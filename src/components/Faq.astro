@@ -1,0 +1,50 @@
+---
+import { faq } from "../data/content";
+---
+
+<section class="bg-sand-100">
+  <div class="mx-auto max-w-3xl px-5 py-20 lg:px-8 lg:py-28">
+    <p class="eyebrow">{faq.eyebrow}</p>
+    <h2 class="heading-display mt-4 text-3xl sm:text-4xl">{faq.h2}</h2>
+
+    <div class="mt-10 divide-y divide-sand-300 border-y border-sand-300">
+      {
+        faq.items.map((item) => (
+          <details class="group py-1" data-faq>
+            <summary
+              class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-forest-950 [&::-webkit-details-marker]:hidden"
+              aria-expanded="false"
+            >
+              <span>{item.question}</span>
+              <span
+                class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-forest-800 text-lg leading-none transition group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="pb-5 pr-12 leading-relaxed text-forest-800">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  function syncFaqExpanded() {
+    document.querySelectorAll<HTMLDetailsElement>("[data-faq]").forEach((item) => {
+      const summary = item.querySelector("summary");
+      if (!summary) return;
+      summary.setAttribute("aria-expanded", String(item.open));
+      if (item.dataset.faqReady === "true") return;
+      item.dataset.faqReady = "true";
+      item.addEventListener("toggle", () => {
+        summary.setAttribute("aria-expanded", String(item.open));
+      });
+    });
+  }
+
+  syncFaqExpanded();
+  document.addEventListener("astro:page-load", syncFaqExpanded);
+</script>

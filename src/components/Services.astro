@@ -1,0 +1,102 @@
+---
+import {
+  Activity,
+  Apple,
+  BookOpen,
+  ClipboardList,
+  Ruler,
+  RefreshCw,
+} from "lucide-react";
+import { services } from "../data/content";
+
+const icons = [Activity, Ruler, ClipboardList, BookOpen, Apple, RefreshCw];
+---
+
+<section id={services.id} class="bg-sand-50">
+  <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
+    <p class="eyebrow">{services.eyebrow}</p>
+    <h2 class="heading-display mt-4 max-w-3xl text-3xl sm:text-4xl lg:text-5xl">
+      {services.h2}
+    </h2>
+    <p class="mt-5 max-w-2xl text-lg text-forest-800">{services.subtitle}</p>
+
+    <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        services.items.map((item, index) => {
+          const Icon = icons[index];
+          return (
+            <li>
+              <button
+                type="button"
+                class="flip-card w-full rounded-card text-left"
+                aria-pressed="false"
+                aria-label={`${item.title}. Pulsá para ver la descripción.`}
+                data-flip-card
+                data-title={item.title}
+                data-description={item.description}
+              >
+                <span class="flip-inner block">
+                  <span class="flip-face flip-front flex flex-col justify-between rounded-card border border-sand-200 bg-sand-100 p-7">
+                    <span class="flex items-center justify-between">
+                      <span class="font-serif text-2xl text-forest-700" aria-hidden="true">
+                      </span>
+                      <Icon className="h-6 w-6 text-forest-700" aria-hidden="true" />
+                    </span>
+                    <span class="font-serif text-3xl leading-tight text-forest-950" aria-hidden="true">
+                      {item.title}
+                    </span>
+                  </span>
+                  <span
+                    class="flip-face flip-back flex flex-col justify-between rounded-card bg-forest-900 p-7 text-sand-50"
+                    aria-hidden="true"
+                  >
+                    <span class="font-serif text-2xl">{item.title}</span>
+                    <span class="text-base leading-relaxed text-sand-100">
+                      {item.description}
+                    </span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  function setFlipped(card: HTMLButtonElement, flipped: boolean) {
+    card.classList.toggle("is-flipped", flipped);
+    card.setAttribute("aria-pressed", String(flipped));
+    card.querySelector(".flip-back")?.setAttribute("aria-hidden", String(!flipped));
+    const title = card.getAttribute("data-title") ?? "";
+    const description = card.getAttribute("data-description") ?? "";
+    card.setAttribute(
+      "aria-label",
+      flipped ? `${title}. ${description}` : `${title}. Pulsá para ver la descripción.`,
+    );
+  }
+
+  function initFlipCards() {
+    const cards = document.querySelectorAll<HTMLButtonElement>("[data-flip-card]");
+
+    cards.forEach((card) => {
+      if (card.dataset.flipReady === "true") return;
+      card.dataset.flipReady = "true";
+
+      card.addEventListener("click", () => {
+        setFlipped(card, !card.classList.contains("is-flipped"));
+      });
+
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && card.classList.contains("is-flipped")) {
+          setFlipped(card, false);
+        }
+      });
+    });
+  }
+
+  initFlipCards();
+  document.addEventListener("astro:page-load", initFlipCards);
+</script>

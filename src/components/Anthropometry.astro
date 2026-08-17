@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { anthropometry } from "../data/content";
+import antropometria1 from "../assets/images/antropometria-1.jpeg";
+import antropometria2 from "../assets/images/antropometria-2.jpeg";
+
+const images = [antropometria1, antropometria2];
+---
+
+<section id={anthropometry.id} class="bg-sand-50">
+  <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class="eyebrow">{anthropometry.eyebrow}</p>
+        <h2 class="heading-display mt-4 text-3xl sm:text-4xl lg:text-5xl">
+          {anthropometry.h2}
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-forest-800">{anthropometry.text}</p>
+        <a class="btn-primary mt-8" href={anthropometry.cta.href}>
+          {anthropometry.cta.label}
+        </a>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          images.map((src, index) => (
+            <Image
+              src={src}
+              alt={anthropometry.images[index].alt}
+              class:list={[
+                "h-64 w-full rounded-card object-cover",
+                index === 1 ? "sm:mt-8" : "",
+              ]}
+              widths={[360, 540, 720]}
+              sizes="(min-width: 1024px) 18rem, 50vw"
+            />
+          ))
+        }
+      </div>
+    </div>
+
+
+  </div>
+</section>

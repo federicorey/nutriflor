@@ -1,0 +1,26 @@
+---
+import { Check } from "lucide-react";
+import { about } from "../data/content";
+---
+
+<section id={about.id} class="bg-sand-100">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
+    <div class="lg:col-span-5">
+      <p class="eyebrow">{about.eyebrow}</p>
+      <h2 class="heading-display mt-4 text-3xl sm:text-4xl lg:text-5xl">{about.h2}</h2>
+    </div>
+    <div class="lg:col-span-7">
+      <p class="text-lg leading-relaxed text-forest-800">{about.text}</p>
+      <ul class="mt-8 grid gap-3">
+        {
+          about.bullets.map((item) => (
+            <li class="flex items-start gap-3 text-forest-900">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-forest-700" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

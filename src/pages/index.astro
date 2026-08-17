@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Services from "../components/Services.astro";
+import Process from "../components/Process.astro";
+import Anthropometry from "../components/Anthropometry.astro";
+import Faq from "../components/Faq.astro";
+import B2B from "../components/B2B.astro";
+import Agenda from "../components/Agenda.astro";
+import Footer from "../components/Footer.astro";
+import FadeIn from "../components/react/FadeIn";
+---
+
+<BaseLayout>
+  <Navbar />
+  <main id="contenido">
+    <FadeIn client:visible>
+      <Hero />
+    </FadeIn>
+    <FadeIn client:visible>
+      <About />
+    </FadeIn>
+    <FadeIn client:visible>
+      <Services />
+    </FadeIn>
+    <FadeIn client:visible>
+      <Process />
+    </FadeIn>
+    <FadeIn client:visible>
+      <Anthropometry />
+    </FadeIn>
+    <FadeIn client:visible>
+      <Faq />
+    </FadeIn>
+    <FadeIn client:visible>
+      <B2B />
+    </FadeIn>
+    <FadeIn client:visible>
+      <Agenda />
+    </FadeIn>
+  </main>
+  <Footer />
+</BaseLayout>

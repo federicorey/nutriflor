@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img">
+  <rect width="800" height="640" fill="#EFE8DC"/>
+  <rect x="80" y="70" width="640" height="500" rx="32" fill="#1A3328"/>
+  <circle cx="250" cy="280" r="90" fill="none" stroke="#E2D6C4" stroke-width="3"/>
+  <path d="M250 190 v180 M160 280 h180" stroke="#F7F2EA" stroke-width="2"/>
+  <rect x="420" y="200" width="220" height="14" rx="7" fill="#E2D6C4"/>
+  <rect x="420" y="240" width="180" height="10" rx="5" fill="#3D7358"/>
+  <rect x="420" y="280" width="200" height="10" rx="5" fill="#3D7358"/>
+  <rect x="420" y="320" width="150" height="10" rx="5" fill="#3D7358"/>
+  <text x="400" y="560" text-anchor="middle" fill="#EFE8DC" font-family="Georgia, serif" font-size="28">Evaluación</text>
+</svg>
